@@ -627,6 +627,13 @@ body[data-screen="buy"] .sticky-action .btn{flex:1 1 auto;width:auto;min-width:0
 /* [13] book page: no fade/rise animation, so the hero always renders */
 #screen-buy,#screen-buy h1,#screen-buy .sub,#screen-buy .buy-title{animation:none;opacity:1;transform:none}
 </style>
+<style id="checkout-scroll-fix">
+html.checkout-open,body.checkout-open{overflow:hidden;overscroll-behavior:none}
+body.checkout-open{position:fixed;left:0;right:0;width:100%}
+.whop-checkout-overlay{height:100vh;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.whop-checkout-modal{max-height:none;overflow:visible}
+.whop-checkout-mount iframe{max-width:100%}
+</style>
 </head>
 <body>
 
@@ -4159,6 +4166,19 @@ function scheduleWhopWarmup(){
   }, 12000);
 }
 
+let checkoutScrollY = 0;
+function lockPageScroll(){
+  checkoutScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  document.documentElement.classList.add('checkout-open');
+  document.body.classList.add('checkout-open');
+  document.body.style.top = (-checkoutScrollY) + 'px';
+}
+function unlockPageScroll(){
+  document.documentElement.classList.remove('checkout-open');
+  document.body.classList.remove('checkout-open');
+  document.body.style.top = '';
+  window.scrollTo(0, checkoutScrollY);
+}
 function openCheckoutModal(){
   const plansConfigured = WHOP_PLAN_ID_USD.indexOf('PASTE_') === -1 && WHOP_PLAN_ID_EUR.indexOf('PASTE_') === -1;
   if(!plansConfigured){
@@ -4175,14 +4195,14 @@ function openCheckoutModal(){
   startWhopWatchdog();
   const overlay = document.getElementById('whopCheckoutOverlay');
   if(overlay) overlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  lockPageScroll();
 }
 
 function closeCheckoutModal(){
   whopWatchdogTimers.forEach(clearTimeout); whopWatchdogTimers = [];
   const overlay = document.getElementById('whopCheckoutOverlay');
   if(overlay) overlay.classList.remove('active');
-  document.body.style.overflow = '';
+  unlockPageScroll();
 }
 
 (function wireCheckoutModalDismiss(){
