@@ -634,6 +634,33 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
 .whop-checkout-modal{max-height:none;overflow:visible}
 .whop-checkout-mount iframe{max-width:100%}
 </style>
+<style id="writein-style">
+body[data-screen="writein"] .site-footer{display:none}
+.wi{margin:0 0 18px}
+.wi-toggle{display:inline-flex;align-items:center;gap:8px;background:none;border:1px dashed rgba(201,162,75,.45);color:var(--gold-soft);font-family:var(--font-body);font-size:13px;font-weight:600;line-height:1.3;padding:9px 14px;border-radius:999px;cursor:pointer;transition:border-color .15s ease}
+.wi-toggle:hover,.wi-toggle[aria-expanded="true"]{border-color:var(--gold)}
+.wi-box{margin-top:10px}
+.wi-box[hidden]{display:none}
+.wi-frame{display:block;width:100%;height:132px;border:0;border-radius:14px;background:transparent;color-scheme:dark}
+.wi-final .wi-frame{height:200px}
+.wi-note{margin-top:8px;font-size:12px;line-height:1.45;color:rgba(243,233,228,.55)}
+#screen-writein h1,#screen-writein .sub{text-align:center}
+#screen-writein .sub{max-width:340px;margin-left:auto;margin-right:auto;margin-bottom:22px}
+.wi-skip{display:block;margin:14px auto 0;text-align:center}
+.wi-use{display:inline-flex;align-items:center;margin-top:10px;background:none;border:1px solid rgba(201,162,75,.6);color:var(--gold-soft);font-family:var(--font-body);font-size:13px;font-weight:700;line-height:1.3;padding:9px 16px;border-radius:999px;cursor:pointer}
+.wi-use:hover{border-color:var(--gold)}
+.wi-use[disabled]{opacity:.5;cursor:default}
+.wi-hint,.wi-clarify{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--gold-soft)}
+.wi-hint[hidden],.wi-clarify[hidden]{display:none}
+.wi-clarify{margin:0 0 12px;text-align:center}
+</style>
+<style id="stage3-openings">
+.mho-opening{margin:0 0 20px;padding:16px;text-align:center;border:1px solid rgba(201,162,75,.3);border-radius:16px;background:linear-gradient(160deg,rgba(201,162,75,.09),rgba(243,233,228,.02))}
+.mho-opening[hidden]{display:none}
+.mho-opening-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-soft)}
+.mho-opening-title{margin:0 0 8px;font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.25;color:var(--parchment)}
+.mho-opening-text{margin:0;font-size:14px;line-height:1.6;color:rgba(243,233,228,.82)}
+</style>
 </head>
 <body>
 
@@ -771,6 +798,7 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
     <div class="q-count q-count-center">Question 1 of 7</div>
     <h1 data-i18n="gate.h1">What's Your Situation With <em>Him</em>?</h1>
     <p class="sub" data-i18n="gate.sub">We'll tailor your reading to exactly where you stand.</p>
+    <div class="wi" data-wi="gate" data-clarity-mask="True"></div>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <button class="btn btn-gold" onclick="chooseGate('relationship')" data-i18n="gate.yes">❤️ We're in a relationship</button>
       <button class="btn btn-outline" onclick="chooseGate('single')" data-i18n="gate.no">👀 We're not officially together</button>
@@ -868,9 +896,19 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
     <div class="q-block" id="qBlock">
       <div class="q-count" id="qCount">Question 2 of 7</div>
       <div class="q-text" id="qText"></div>
+      <div class="wi" data-wi="quiz" data-clarity-mask="True"></div>
       <div class="options" id="qOptions"></div>
       <div class="micro-insight" id="microInsight"></div>
     </div>
+  </section>
+
+  <!-- SCREEN 2b: OPTIONAL FINAL PROMPT (Stage 2). Skippable; sits between the last question and loading. -->
+  <section class="screen" id="screen-writein">
+    <h1>Anything you'd like to <em>add</em>?</h1>
+    <p class="sub">If you'd like, tell your story in your own words. You can skip this and still get your reading.</p>
+    <div class="wi wi-final" data-wi="final" data-clarity-mask="True"></div>
+    <button type="button" class="btn btn-gold" onclick="WI.finish('continue')">Continue to my reading</button>
+    <button type="button" class="text-link wi-skip" onclick="WI.finish('skip')">Skip this</button>
   </section>
 
   <!-- SCREEN 3: LOADING -->
@@ -962,6 +1000,7 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
     <p class="sub" data-i18n="results.teaseSub">Your answers reveal the surface pattern. There's more behind it, and what to do next.</p>
     <div class="rings" id="ringsWrap"></div>
     <div class="results-details">
+      <div class="card" id="neutralCard" style="display:none"><div class="card-label">Your Reading</div><div class="card-text">Part of your answers were in your own words, so this page shows no percentages and no Biggest Warning. We only score the choices you pick, and we do not guess from your words.</div></div>
       <div class="card card-bf"><span class="cbf cbf-res cbf-alive" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfResA" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#E4C97A"/><stop offset="1" stop-color="#E8C4C4"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfResA)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfResA)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfResA)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfResA)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 12 6 10M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span>
         <div class="card-label" data-i18n="results.strengthLabel">Biggest Strength</div>
         <div class="card-text" id="strengthText"></div>
@@ -1043,7 +1082,7 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
     </div>
 
     <button class="btn btn-gold btn-glow" id="proofRevealBtn" onclick="goTo('journey')" data-i18n="proof.nextBtn">Reveal Your Biggest Warning</button>
-    <button class="btn btn-gold btn-glow" id="proofBookBtn" hidden onclick="goTo('buy')" data-i18n="journey.finalBtn">Show Me How →</button>
+    <button class="btn btn-gold btn-glow" id="proofBookBtn" hidden onclick="goToBookFromResults()" data-i18n="journey.finalBtn">Show Me How →</button>
     <button type="button" class="text-link" style="display:block; margin:16px auto 0; text-align:center;" onclick="goTo('buy')" data-i18n="landing.skipToBook2">Seen enough? Go straight to the book →</button>
     <p class="footer-note" data-i18n="proof.footerNote">Your results were unique to your answers, this isn't generic advice.</p>
   <div class="social-footer" aria-label="Social media">
@@ -1294,6 +1333,7 @@ body.checkout-open{position:fixed;left:0;right:0;width:100%}
       <h1 data-i18n="buy.h1">Understand Him. <em>Stop Guessing What To Do Next.</em></h1>
     </div>
     <p class="sub" data-i18n="buy.subCopy">Go deeper into the psychology behind attraction, emotional connection, mixed signals &amp; his behavior.</p>
+    <div class="mho-opening" id="bookOpening" data-clarity-mask="True" hidden></div>
 
     <!-- Quick-buy: cover, price, and CTA together in one glance, so a
          visitor can go straight to purchase without scrolling through the
@@ -1786,7 +1826,7 @@ const QUESTIONS_RELATIONSHIP = [
   { text: "Who usually texts first?", options: [
       { label: "He almost always initiates", interest: 3, comm: 1, ei: 0 },
       { label: "It's pretty even between us", interest: 1, comm: 1, ei: 0 },
-      { label: "I'm almost always the one starting it", interest: -2, comm: 0, ei: 0 },
+      { label: "I'm almost always the one starting it", interest: -2, comm: 0, ei: 0, sig: 'ai' },
       { label: "We barely text at all", interest: -3, comm: -2, ei: 0 }
   ]},
   { text: "How long does he usually take to reply?", options: [
@@ -1805,7 +1845,7 @@ const QUESTIONS_RELATIONSHIP = [
       { label: "Never", interest: 0, comm: 1, ei: 2 },
       { label: "Once, but he came back", interest: 0, comm: 0, ei: -1 },
       { label: "It happens a lot", interest: 0, comm: -2, ei: -3 },
-      { label: "He's doing it right now", interest: -2, comm: -3, ei: -3 }
+      { label: "He's doing it right now", interest: -2, comm: -3, ei: -3, sig: 'pa' }
   ]},
   { text: "Are you usually clear on where you stand with him, or do you find yourself needing to ask?", options: [
       { label: "Very clear, he communicates it without me asking", interest: 2, comm: 3, ei: 0 },
@@ -1905,13 +1945,13 @@ const BOOK_DESC_RELATIONSHIP = {
 const QUESTIONS_SINGLE = [
   { text: "How does he usually communicate with you?", options: [
       { label: "He texts consistently and keeps conversations going.", comm: 3, interest: 1, effort: 1 },
-      { label: "He's hot and cold / disappears sometimes.", comm: -3, interest: -1, effort: -1 },
-      { label: "I'm usually the one starting conversations.", comm: -1, interest: -1, effort: -2 }
+      { label: "He's hot and cold / disappears sometimes.", comm: -3, interest: -1, effort: -1, sig: 'ms' },
+      { label: "I'm usually the one starting conversations.", comm: -1, interest: -1, effort: -2, sig: 'ai' }
   ]},
   { text: "Who usually makes the first move?", options: [
       { label: "He often reaches out first.", interest: 2, effort: 3, comm: 0 },
       { label: "It's pretty balanced.", interest: 1, effort: 1, comm: 0 },
-      { label: "I'm usually the one reaching out.", interest: -1, effort: -3, comm: 0 }
+      { label: "I'm usually the one reaching out.", interest: -1, effort: -3, comm: 0, sig: 'ai' }
   ]},
   { text: "How does he act when you pull back a little?", options: [
       { label: "He notices and comes closer.", interest: 3, effort: 2, comm: 1 },
@@ -1924,7 +1964,7 @@ const QUESTIONS_SINGLE = [
       { label: "I often feel like I'm chasing his attention.", interest: -2, effort: -2, comm: -1 }
   ]},
   { text: "What's the biggest sign that makes you question his interest?", options: [
-      { label: "His mixed signals.", interest: -2, comm: -1, effort: -1 },
+      { label: "His mixed signals.", interest: -2, comm: -1, effort: -1, sig: 'ms' },
       { label: "His inconsistent communication.", comm: -3, interest: -1, effort: 0 },
       { label: "He doesn't make enough effort.", effort: -3, interest: -1, comm: 0 }
   ]},
@@ -2089,6 +2129,17 @@ let answersHistory = [];
 let loadingTimers = [];
 let loadingInterval = null;
 
+/* Book page gate (stage 1). The book page shows the personalised description and the
+   "Back to Analysis" button only when ALL of these are true: the visitor finished (or
+   deliberately resumed) a quiz run in this page load (bookRunCurrent), every answer for the
+   current track is in (quizAnswersComplete()), and they arrived through the results/journey
+   button (goToBookFromResults()). Direct /book, reloads, the menu, the chat button and every
+   skip link get the generic page. Memory only: no storage flag or old saved record can switch it on. */
+let bookRunCurrent = false;
+let bookPersonalizeRequested = false;
+let bookPersonalized = false;
+let bookArrival = false; // Stage 3: explicit results/journey link from a completed current run (memory only; never stored or sent)
+
 /* Results + Story Journey state, must ALSO be declared up here for the same
    reason as the block above: a refresh can resume straight into 'results'
    or 'story' via resumeQuizProgress(), which calls renderResults() /
@@ -2149,6 +2200,7 @@ const RESUMABLE_SCREENS = new Set(['quiz', 'loading', 'name', 'results', 'proof'
 
 function saveQuizProgress(){
   if(!RESUMABLE_SCREENS.has(currentScreenName)) return;
+  if(currentScreenName === 'buy' && !bookPersonalized) return; // generic book view (direct/skip): never overwrite saved quiz progress
   try{
     localStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify({
       v: 1,
@@ -2188,6 +2240,7 @@ function resumeQuizProgress(forceScreen){
   const saved = loadQuizProgress();
   if(!saved) return;
   if(forceScreen) saved.screen = forceScreen; // the URL names the screen; the saved answers/language/track are still restored
+  if(!forceScreen) bookRunCurrent = true; // picking up their own quiz on purpose; a URL-forced screen (/book, /reviews) is not that
 
   if(QUIZ_CONFIG_BY_LANG[saved.lang]){
     LANG = saved.lang;
@@ -2202,7 +2255,7 @@ function resumeQuizProgress(forceScreen){
   cfg().axes.forEach(ax => { if(typeof scores[ax] !== 'number') scores[ax] = 0; });
 
   if(saved.screen === 'quiz'){
-    if(currentQ >= cfg().questions.length) currentQ = Math.max(0, cfg().questions.length - 1);
+    if(currentQ >= cfg().questions.length && answersHistory.length < cfg().questions.length) currentQ = Math.max(0, cfg().questions.length - 1);
     goTo('quiz', true); // fromBack=true: goTo's own 'quiz'+fromBack branch renders the restored question without resetting progress
     return;
   }
@@ -2412,7 +2465,7 @@ window.addEventListener('pagehide', stopAllSoundForNow);
 // forward buttons, browser Back handling below) is unaffected — this set
 // only controls the button's own visibility.
 const BACK_ENABLED_SCREENS = new Set([
-  'landing','landing-single','quiz','name'
+  'landing','landing-single','quiz','writein','name'
 ]);
 
 // Some sandboxed/embedded preview contexts (opaque-origin iframes, some
@@ -2437,7 +2490,7 @@ try{
    otherwise resolve a path-only URL onto raw.githubusercontent.com, which
    pushState/replaceState refuse. */
 const ROUTE_SCREENS = { '': 'landing', quiz: 'quiz', story: 'story', reviews: 'proof', book: 'buy' };
-const SCREEN_ROUTES = { landing: '', gate: 'quiz', quiz: 'quiz', loading: 'quiz', name: 'quiz', results: 'quiz', proof: 'reviews', story: 'story', buy: 'book' };
+const SCREEN_ROUTES = { landing: '', gate: 'quiz', quiz: 'quiz', loading: 'quiz', writein: 'quiz', name: 'quiz', results: 'quiz', proof: 'reviews', story: 'story', buy: 'book' };
 const ROUTE_BASE = (function(){
   // '' when served from a domain root; '/repo-name' on a username.github.io/repo-name site.
   const full = location.pathname.replace(/index\.html$/, '');
@@ -2601,6 +2654,8 @@ function switchLanguage(lang){
       document.getElementById('nameHeadline').textContent = cfg().nameHeadline;
       document.getElementById('nameSub').textContent = cfg().nameSub;
     }
+    syncResultsCta();
+    if(activeId === 'screen-buy' && window.WI && WI.renderOpening) WI.renderOpening();
     updateStickyAction();
     // Note: the results screen is populated once, right when the quiz
     // finishes, from randomly-picked insight lines in whatever language was
@@ -2847,18 +2902,19 @@ function goTo(name, fromBack){
     }
   }
   if(currentScreenName === 'loading' && name !== 'loading') clearLoadingTasks();
+  if(name === 'buy'){
+    // Back/forward keeps the view the visitor already had; a new visit needs the results/journey button.
+    bookArrival = !!(fromBack ? bookArrival : bookPersonalizeRequested) && bookRunCurrent && quizRunComplete();
+    bookPersonalized = bookArrival && quizAnswersComplete();
+    bookPersonalizeRequested = false;
+  }
   currentScreenName = name;
   document.body.dataset.screen = name;
   // Approved edit #6: the book page gets its own <title>; every other screen keeps the original one.
   if(typeof goTo._defaultTitle === 'undefined') goTo._defaultTitle = document.title;
   document.title = (name === 'buy') ? 'How to Make Him Obsessed With You: The Guide (50 Pages, Instant Access)' : goTo._defaultTitle;
-  // Approved edit #12: remember that this visitor reached the quiz results, so "Back to Analysis"
-  // shows on the book page only for them. Starting the quiz again (gate) clears it.
-  try{
-    if(name === 'results') sessionStorage.setItem('mhoFromResults', '1');
-    else if(name === 'gate') sessionStorage.removeItem('mhoFromResults');
-    document.body.classList.toggle('from-quiz-results', sessionStorage.getItem('mhoFromResults') === '1');
-  }catch(e){ document.body.classList.remove('from-quiz-results'); }
+  // "Back to Analysis" shows on the book page only for the personalised, results-origin view (bookPersonalized, set above).
+  document.body.classList.toggle('from-quiz-results', name === 'buy' && bookPersonalized);
   if(['gate','quiz','story','journey','buy'].indexOf(name) > -1){
     var _pt = document.getElementById('proofToast'); if(_pt) _pt.classList.remove('show');
     var _ft = document.getElementById('chatFabTip');
@@ -2894,6 +2950,7 @@ function goTo(name, fromBack){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   target.classList.add('active');
   window.scrollTo(0, 0);
+  if(window.WI) WI.sync(name);
   if(name === 'quiz' && !fromBack){
     currentQ = 0; userName = '';
     scores = {};
@@ -3040,6 +3097,7 @@ function updateDots(){
 }
 
 function renderQuestion(){
+  if(window.WI) WI.reset();
   const activeQuestions = cfg().questions;
   const q = activeQuestions[currentQ];
   document.getElementById('qCount').textContent = `Question ${currentQ + 2} of ${activeQuestions.length + 1}`;
@@ -3068,6 +3126,7 @@ function renderQuestion(){
 }
 
 function selectOption(opt, btnEl){
+  if(window.WI) WI.drop();
   document.querySelectorAll('#qOptions .option').forEach(b => b.setAttribute('disabled', 'true'));
   btnEl.classList.add('selected');
   playSfx('answer');
@@ -3087,6 +3146,10 @@ function selectOption(opt, btnEl){
   insightEl.textContent = getMicroInsight(opt);
   requestAnimationFrame(() => insightEl.classList.add('show'));
 
+  queueNextQuestion(1300);
+}
+
+function queueNextQuestion(delay){
   setTimeout(() => {
     currentQ++;
     saveQuizProgress();
@@ -3104,9 +3167,20 @@ function selectOption(opt, btnEl){
     } else {
       updateHeartProgress(100);
       updateDots();
-      setTimeout(() => goTo('loading'), 300);
+      setTimeout(() => goTo('writein'), 300);
     }
-  }, 1300);
+  }, delay);
+}
+
+/* Write-in used as the answer to this question. It is NOT a preset: nothing is added to the scores,
+   no answer text or label goes to analytics, and the run is marked as having an unscored response. */
+function answerInOwnWords(){
+  document.querySelectorAll('#qOptions .option').forEach(b => b.setAttribute('disabled', 'true'));
+  if(window.WI) WI.drop();
+  playSfx('answer');
+  updateHeartProgress(((currentQ + 1) / cfg().questions.length) * 100);
+  answersHistory.push({ unscored: true });
+  queueNextQuestion(500);
 }
 
 function runLoading(){
@@ -3171,6 +3245,9 @@ function runLoading(){
 function renderLockedPreview(){
   const wrap = document.getElementById('lockedRingsWrap');
   wrap.innerHTML = '';
+  const lockedBox = wrap.closest('.locked-preview');
+  if(lockedBox) lockedBox.style.display = hasUnscored() ? 'none' : '';
+  if(hasUnscored()) return;
   cfg().axes.forEach(axis => {
     const p = computed[axis];
     const item = document.createElement('div');
@@ -3249,7 +3326,7 @@ function submitName(){
       // until then this is skipped entirely so nothing is lost/mis-sent.
       if(email && GOOGLE_FORM_EMAIL_ENTRY && GOOGLE_FORM_EMAIL_ENTRY.indexOf('PASTE_') === -1){
         body.append(GOOGLE_FORM_EMAIL_ENTRY, email);
-        if(GOOGLE_FORM_RESULTS_ENTRY && GOOGLE_FORM_RESULTS_ENTRY.indexOf('PASTE_') === -1){
+        if(GOOGLE_FORM_RESULTS_ENTRY && GOOGLE_FORM_RESULTS_ENTRY.indexOf('PASTE_') === -1 && !hasUnscored()){
           try{
             computeResults();
             const pz = getPersonalization();
@@ -3266,6 +3343,7 @@ function submitName(){
   } catch(e) {}
 
   try { renderResults(); } catch(e) { console.error('renderResults failed', e); }
+  bookRunCurrent = true; // finished the quiz in this page load
   goTo('results');
 }
 
@@ -3324,12 +3402,44 @@ function cardBrandLine(){
   return (localized || 'Make Him Obsessed').toUpperCase();
 }
 
+/* Stage 3: for an own-words (neutral) run the results button reads plainly and goes straight to the guide through the
+   explicit results-to-book link; it does not hint at a warning that is not shown. Every other run keeps the original
+   button and the journey route exactly. */
+function syncResultsCta(){
+  const btn = document.querySelector('#screen-results .results-primary');
+  if(!btn) return;
+  const dict = STATIC_STRINGS[LANG] || {};
+  if(hasUnscored()){
+    btn.innerHTML = LANG === 'en' ? 'See the guide \u2192' : (dict['journey.finalBtn'] || STATIC_ORIGINALS.text['journey.finalBtn']);
+    btn.setAttribute('onclick', 'goToBookFromResults()');
+  } else {
+    btn.innerHTML = dict['results.nextBtn'] || STATIC_ORIGINALS.text['results.nextBtn'];
+    btn.setAttribute('onclick', "goTo('journey')");
+  }
+}
+
 function renderResults(){
   const headlineEl = document.getElementById('resultsHeadline');
   const base = HEADLINE_BASE[LANG];
   headlineEl.textContent = base
     ? (userName ? `${base}, ${userName}.` : `${base}.`)
     : (userName ? `Here's What His Pattern Shows, ${userName}.` : "Here's What His Pattern Shows.");
+
+  // Own-words run: honest neutral view. No percentages, no strength, no scored Biggest Warning.
+  const neutral = hasUnscored();
+  syncResultsCta();
+  const neutralCard = document.getElementById('neutralCard');
+  if(neutralCard) neutralCard.style.display = neutral ? '' : 'none';
+  document.querySelectorAll('#screen-results .results-details > .card:not(#neutralCard)').forEach(c => { c.style.display = neutral ? 'none' : ''; });
+  const teaseSub = document.querySelector('#screen-results > .sub');
+  if(teaseSub) teaseSub.style.display = neutral ? 'none' : '';
+  const rw = document.getElementById('ringsWrap');
+  rw.style.display = neutral ? 'none' : '';
+  if(neutral){
+    headlineEl.textContent = userName ? `Thank you for sharing, ${userName}.` : 'Thank you for sharing.';
+    rw.innerHTML = '';
+    return;
+  }
 
   const ringsWrap = document.getElementById('ringsWrap');
   ringsWrap.innerHTML = '';
@@ -3404,20 +3514,46 @@ function renderResults(){
 function renderBuyPage(){
   const cover = document.getElementById('buyCoverImg');
   if(cover && cover.loading !== 'eager'){ cover.setAttribute('fetchpriority','high'); cover.loading = 'eager'; }
-  const { weakest } = getPersonalization();
+  const ids = ['buyDesc1','buyDesc2','buyDesc3','buyDesc4'];
+  // Keep the shipped generic paragraphs (exact HTML) before anything can overwrite them.
+  if(!renderBuyPage._generic) renderBuyPage._generic = ids.map(id => { const el = document.getElementById(id); return el ? el.innerHTML : null; });
 
-  // Falls back to the English book-description set if the active language's
-  // config doesn't define one yet, same fallback philosophy used everywhere
-  // else in the file, so this never renders blank.
-  const bookDesc = cfg().bookDesc
-    || (quizMode === 'single' ? BOOK_DESC_SINGLE : BOOK_DESC_RELATIONSHIP);
-  const paras = bookDesc[weakest] || [];
-  ['buyDesc1','buyDesc2','buyDesc3','buyDesc4'].forEach((id, i) => {
+  // Every visitor gets the exact shipped paragraphs. The weakest-axis copy is not shown here any more: it could
+  // contradict the matched opening, and the quiz, results and journey already carry the scored reading.
+  ids.forEach((id, i) => {
     const el = document.getElementById(id);
-    if(el && paras[i]) el.textContent = paras[i];
+    if(!el) return;
+    if(renderBuyPage._generic[i] !== null) el.innerHTML = renderBuyPage._generic[i];
   });
+  if(window.WI && WI.renderOpening) WI.renderOpening(); // Stage 3: matched opening only for a qualifying arrival; otherwise cleared
 
   scheduleWhopWarmup();
+}
+
+// True only when every question of the current track has an answer.
+function quizAnswersComplete(){
+  const n = cfg().questions.length;
+  return n > 0 && answersHistory.length === n && !hasUnscored();
+}
+
+// True when every question of the current track has an answer, whether picked or written in.
+function quizRunComplete(){
+  const n = cfg().questions.length;
+  return n > 0 && answersHistory.length === n;
+}
+
+// True when any answer in this run was given in the visitor's own words (never scored).
+// Such a run gets no percentages and no scored Biggest Warning anywhere.
+function hasUnscored(){
+  return answersHistory.some(a => a && a.unscored === true);
+}
+
+// The only buttons that count as "results/journey to book": the journey's final button and the
+// matching "Show Me How" button on the reviews page. goTo() still re-checks the quiz state.
+function goToBookFromResults(){
+  bookPersonalizeRequested = true;
+  goTo('buy');
+  bookPersonalizeRequested = false;
 }
 
 /* ============ STORY JOURNEY: personalized warning + cinematic scroll reveal ============ */
@@ -3425,8 +3561,14 @@ function renderStoryPage(screenName){
   const { warningCopy, weakest, weakestBand } = getPersonalization();
   const labelEl = document.getElementById('sjWarningLabel');
   const textEl = document.getElementById('sjWarningText');
-  if(labelEl) labelEl.textContent = warningCopy[weakest].label;
-  if(textEl) textEl.textContent = warningCopy[weakest][weakestBand];
+  if(hasUnscored()){
+    // Own-words run: say plainly that no warning is scored, instead of drawing one from partial data.
+    if(labelEl) labelEl.textContent = 'No Biggest Warning this time';
+    if(textEl) textEl.textContent = 'Part of your answers were in your own words. We only score the choices you pick, so there is no warning to show for this run. The guide covers every pattern we look at.';
+  } else {
+    if(labelEl) labelEl.textContent = warningCopy[weakest].label;
+    if(textEl) textEl.textContent = warningCopy[weakest][weakestBand];
+  }
   initStoryJourney(screenName || 'story');
 }
 
@@ -3453,7 +3595,7 @@ function initStoryJourney(screenName){
   if(finalCta && track.contains(finalCta)){
     finalCta.addEventListener('click', function(){
       if (typeof gtag === 'function') gtag('event', 'story_final_cta_click');
-      goTo('buy');
+      goToBookFromResults();
     });
   }
 
@@ -3992,6 +4134,7 @@ async function buildShareCardCanvas(){
 }
 
 async function downloadShareCard(btn){
+  if(hasUnscored()) return; // own-words run: no scored card
   const originalLabel = btn.textContent;
   btn.textContent = cardLabel('prepare');
   btn.setAttribute('disabled', 'true');
@@ -5086,6 +5229,376 @@ function recomputeEuStatus(){
   } else {
     window.addEventListener('load',function(){ setTimeout(arm,2500); });
   }
+})();
+</script>
+<script id="writein-script">
+/* MHO Stage 2: optional write-in boxes. Typed text lives ONLY in an opaque-origin sandboxed iframe
+   (sandbox="allow-scripts", no allow-same-origin, meta CSP with connect-src/form-action 'none') and is
+   destroyed when the frame is removed. The parent never reads it, and GA, Clarity, storage, URLs and forms
+   never see it. Nothing is posted from the frame while she types or on blur. On an explicit action
+   (Use my words / Continue) the parent sends the mounted frame a one-time request code, and the frame
+   answers with ONE fixed code: wi2:<request code>:<ms|pa|ai|rl|sg|n|b>. The parent accepts it only if the
+   request code matches, it comes from the frame currently mounted in that slot, and the code is allowed
+   for that slot. Anything else is ignored. The code stays in this closure (never sent, never stored). */
+(function(){
+  'use strict';
+
+  /* Runs INSIDE the frame (embedded via toString). MODE: 'g' gate, 'q' question, 'f' final. */
+  function frameMain(MODE){
+    var ta = document.querySelector('textarea');
+    var GROUPS = [
+      ['ms', ['mixed signals', 'mixed signal', 'mixed messages', 'mixed message', 'hot and cold', 'confusing signals',
+              'says one thing and does another', 'says one thing but does another']],
+      ['pa', ['pulling away', 'pulled away', 'pulls away', 'pulling back', 'pulled back', 'pulls back',
+              'growing distant', 'grown distant', 'becoming distant', 'became distant', 'getting distant', 'got distant',
+              'drifting away', 'drifted away', 'gone cold', 'going cold', 'withdrawing from me', 'withdrew from me']],
+      ['ai', ['i always text first', 'i always message first', 'i always call first', 'i always reach out first', 'i always reach out',
+              'i always initiate', 'i always start the conversation', 'i always start the conversations', 'i always have to text first',
+              'i always have to reach out', 'i do all the texting', 'i do all the reaching out', 'i do all the initiating',
+              "i'm always the one who texts", "i'm always the one texting", "i'm always the one reaching out",
+              "i'm always the one who reaches out", "i'm always the one to text", "i'm always the one to reach out",
+              "i'm always the one who initiates", 'i am always the one who texts', 'i am always the one reaching out',
+              'he never texts first', 'he never messages first', 'he never calls first', 'he never reaches out',
+              'he never initiates', 'he never starts the conversation', "he doesn't text first", "he doesn't message first",
+              "he doesn't call first", "he doesn't reach out", "he doesn't initiate"]]
+    ];
+    var HEDGES = [' maybe ', ' perhaps ', ' unsure ', ' not sure ', ' idk ', ' i wonder ', ' i guess '];
+    function neg(w){
+      return w === 'not' || w === 'never' || w === 'no' || w === 'without' || w === 'hardly' || w === 'barely' ||
+        w === 'cant' || w === 'dont' || w === 'doesnt' || w === 'isnt' || w === 'wasnt' || w === 'didnt' || w === 'wont' || /n't$/.test(w);
+    }
+    function norm(s){
+      return ' ' + String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    }
+    /* Conservative: exactly one category, whole-phrase match, no hedge, no negated mention. Anything else is 'n'. */
+    function label(raw){
+      var s = norm(raw), i, j, k, at, from, ph, pre, list, found, hits = 0, code = 'n';
+      for(i = 0; i < HEDGES.length; i++){ if(s.indexOf(HEDGES[i]) > -1) return 'n'; }
+      for(i = 0; i < GROUPS.length; i++){
+        found = false; list = GROUPS[i][1];
+        for(j = 0; j < list.length; j++){
+          ph = ' ' + list[j] + ' '; from = 0;
+          while((at = s.indexOf(ph, from)) > -1){
+            from = at + 1;
+            pre = s.slice(0, at).split(' ').slice(-3);
+            for(k = 0; k < pre.length; k++){ if(neg(pre[k])) return 'n'; }
+            found = true;
+          }
+        }
+        if(found){ hits++; code = GROUPS[i][0]; }
+      }
+      return hits === 1 ? code : 'n';
+    }
+    var TRACKS = [
+      ['rl', ['in a relationship', 'my boyfriend', 'my bf', 'my husband', 'my fiance', 'we are together', "we're together",
+              'we are a couple', "we're a couple", 'we live together', 'we are exclusive', "we're exclusive",
+              'we are official', "we're official", 'we are officially together', "we're officially together"]],
+      ['sg', ['not officially together', 'not official', 'we are not together', "we're not together", "we aren't together",
+              'not in a relationship', 'not exclusive', 'not a couple', 'situationship', 'talking stage', 'just talking',
+              'just friends', 'friends with benefits', 'casually dating']]
+    ];
+    var T_HEDGES = [' maybe ', ' perhaps ', ' unsure ', ' not sure ', ' idk ', ' i wonder ', ' i guess ', ' kind of ', ' sort of ',
+                    ' kinda ', ' sorta ', ' wish ', ' hope ', ' hoping ', ' used to ', ' ex ', ' broke up ', ' break up ', ' complicated '];
+    /* Track answer: only when exactly one track is clearly stated. Hedged, negated, mixed or unrelated text is 'n'. */
+    function trackLabel(raw){
+      var s = norm(raw), i, j, k, at, from, ph, pre, list, found, hits = 0, code = 'n', relNeg = false, bad;
+      for(i = 0; i < T_HEDGES.length; i++){ if(s.indexOf(T_HEDGES[i]) > -1) return 'n'; }
+      for(i = 0; i < TRACKS.length; i++){
+        found = false; list = TRACKS[i][1];
+        for(j = 0; j < list.length; j++){
+          ph = ' ' + list[j] + ' '; from = 0;
+          while((at = s.indexOf(ph, from)) > -1){
+            from = at + 1;
+            pre = s.slice(0, at).split(' ').slice(-3); bad = false;
+            for(k = 0; k < pre.length; k++){ if(neg(pre[k])) bad = true; }
+            if(bad){ if(TRACKS[i][0] === 'rl'){ relNeg = true; continue; } return 'n'; }
+            found = true;
+          }
+        }
+        if(found){ hits++; code = TRACKS[i][0]; }
+      }
+      return hits === 1 ? code : 'n';
+    }
+    /* Nothing is sent while she types. The frame answers ONLY an explicit request from the parent,
+       and only to the parent window, with one fixed code. */
+    window.addEventListener('message', function(e){
+      var m, v, code;
+      if(e.source !== parent || typeof e.data !== 'string') return;
+      m = /^wi2\?([a-z0-9]{12})$/.exec(e.data);
+      if(!m) return;
+      v = ta.value;
+      code = !/\S/.test(v) ? 'b' : (MODE === 'g' ? trackLabel(v) : label(v));
+      try{ parent.postMessage('wi2:' + m[1] + ':' + code, '*'); }catch(x){}
+    });
+  }
+
+  var CSP = "default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'";
+  function srcdoc(mode){
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">' +
+    '<style>:root{color-scheme:dark}html,body{margin:0;height:100%;background:transparent;overflow:hidden}' +
+    'textarea{box-sizing:border-box;display:block;width:100%;height:100%;margin:0;resize:none;padding:14px 16px;border-radius:14px;' +
+    'border:1px solid rgba(243,233,228,.2);background:rgba(243,233,228,.04);color:#F3E9E4;' +
+    'font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;outline:none}' +
+    'textarea:focus{border-color:#C9A24B;background:rgba(243,233,228,.06)}textarea::placeholder{color:rgba(243,233,228,.4)}</style></head><body>' +
+    '<textarea rows="4" maxlength="1500" spellcheck="false" placeholder="Write in your own words&hellip;" aria-label="Your own words (optional)"></textarea>' +
+    '<script>(' + frameMain.toString() + ')(' + JSON.stringify(mode) + ');<\/script></body></html>';
+  }
+
+  var RE_REPLY = /^wi2:([a-z0-9]{12}):(ms|pa|ai|rl|sg|n|b)$/;
+  var ALLOWED = { gate: ['rl', 'sg', 'n', 'b'], quiz: ['ms', 'pa', 'ai', 'n', 'b'], final: ['ms', 'pa', 'ai', 'n', 'b'] };
+  var MODES = { gate: 'g', quiz: 'q', final: 'f' };
+  var labels = {};      /* answer key -> fixed category code (ms|pa|ai). Memory only. Kept separate from `scores`. */
+  var pending = null;   /* the one open request: { slot, frame, nonce, timer, done } */
+  var finishing = false;
+  var NAMES = ['gate', 'quiz', 'final'];
+  var NOTE_Q = "Optional. You can use the choices alone. What you type here isn't saved or sent by this page.";
+  var NOTE_F = "Optional. What you type here isn't saved or sent by this page.";
+  var HINT_BLANK = 'Write something first, or pick one of the choices.';
+  var HINT_RETRY = 'That did not go through. Please try again, or pick one of the choices.';
+  var CLARIFY = "We couldn't tell from your words which fits best. Please choose one:";
+
+  function slotEl(n){ return document.querySelector('.wi[data-wi="' + n + '"]'); }
+  function frameIn(n){ var s = slotEl(n); return s ? s.querySelector('iframe') : null; }
+  function screenSlot(){
+    var c = (typeof currentScreenName === 'string') ? currentScreenName : '';
+    return c === 'gate' ? 'gate' : c === 'quiz' ? 'quiz' : c === 'writein' ? 'final' : '';
+  }
+  function key(n){ return n === 'quiz' ? 'q' + (typeof currentQ === 'number' ? currentQ : 0) : n === 'gate' ? 'g' : 'f'; }
+  function newNonce(){
+    var a = new Uint8Array(12), s = '', i, c = window.crypto || window.msCrypto;
+    if(c && c.getRandomValues) c.getRandomValues(a); else for(i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256);
+    for(i = 0; i < 12; i++) s += (a[i] % 36).toString(36);
+    return s;
+  }
+  function cancelPending(){ if(pending){ clearTimeout(pending.timer); pending = null; } }
+  function setHint(n, text){
+    var s = slotEl(n), h = s && s.querySelector('.wi-hint');
+    if(h){ h.textContent = text || ''; h.hidden = !text; }
+  }
+
+  function mount(n){
+    var s = slotEl(n), box = s && s.querySelector('.wi-box');
+    if(!box || box.querySelector('iframe')) return;
+    var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts');          /* set before insertion; never add allow-same-origin */
+    f.setAttribute('title', 'Optional write-in box');
+    f.setAttribute('data-clarity-mask', 'True');
+    f.className = 'wi-frame';
+    f.srcdoc = srcdoc(MODES[n]);
+    box.insertBefore(f, box.firstChild);
+  }
+  function clearSlot(n){
+    var s = slotEl(n); if(!s) return;
+    var box = s.querySelector('.wi-box'), t = s.querySelector('.wi-toggle'), f = box && box.querySelector('iframe');
+    if(pending && pending.slot === n) cancelPending();
+    if(f) f.remove();                                    /* removing the frame destroys the typed text */
+    s.style.visibility = '';
+    if(box) box.style.height = '';
+    var u = s.querySelector('.wi-use'); if(u) u.disabled = false;
+    setHint(n, '');
+    if(t){ box.hidden = true; t.setAttribute('aria-expanded', 'false'); }
+  }
+  function toggle(n){
+    var s = slotEl(n), box = s && s.querySelector('.wi-box'), t = s && s.querySelector('.wi-toggle');
+    if(!box || !t) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var c = s.querySelector('.wi-clarify'); if(c) c.hidden = true;
+    setHint(n, '');
+    if(open) mount(n);
+  }
+  function build(){
+    NAMES.forEach(function(n){
+      var s = slotEl(n); if(!s || s.firstChild) return;
+      var box = document.createElement('div'), note = document.createElement('p');
+      box.className = 'wi-box'; note.className = 'wi-note';
+      note.textContent = n === 'final' ? NOTE_F : NOTE_Q;
+      box.appendChild(note);
+      if(n !== 'final'){
+        var u = document.createElement('button'), h = document.createElement('p'), b = document.createElement('button');
+        u.type = 'button'; u.className = 'wi-use'; u.textContent = 'Use my words instead of a choice';
+        u.addEventListener('click', function(){ WI.use(n); });
+        h.className = 'wi-hint'; h.setAttribute('role', 'status'); h.hidden = true;
+        box.appendChild(u); box.appendChild(h);
+        if(n === 'gate'){
+          var c = document.createElement('p');
+          c.className = 'wi-clarify'; c.setAttribute('role', 'status'); c.hidden = true;
+          s.appendChild(c);
+        }
+        b.type = 'button'; b.className = 'wi-toggle'; b.setAttribute('aria-expanded', 'false');
+        b.textContent = '\u270E Add your own words (optional)';
+        b.addEventListener('click', function(){ toggle(n); });
+        box.hidden = true;
+        s.appendChild(b);
+      }
+      s.appendChild(box);
+    });
+  }
+
+  /* Ask the frame mounted in this slot for its one fixed code. done(code) gets the code, or null if the
+     frame did not answer in time. A newer request replaces an older one. */
+  function ask(n, done){
+    var f = frameIn(n), p;
+    cancelPending();
+    if(!f || !f.contentWindow){ done('b'); return; }     /* no frame means nothing was written */
+    p = { slot: n, frame: f, nonce: newNonce(), done: done, timer: 0 };
+    p.timer = setTimeout(function(){ if(pending === p){ pending = null; done(null); } }, 1500);
+    pending = p;
+    try{ f.contentWindow.postMessage('wi2?' + p.nonce, '*'); }catch(e){ cancelPending(); done(null); }
+  }
+
+  /* Accept a reply only for the open request: matching request code, fixed code allowed for this slot,
+     and the sender is the frame currently mounted in that slot on the screen that is showing. */
+  window.addEventListener('message', function(e){
+    var p = pending, m;
+    if(!p || e.origin !== 'null' || typeof e.data !== 'string') return;
+    m = RE_REPLY.exec(e.data);
+    if(!m || m[1] !== p.nonce || ALLOWED[p.slot].indexOf(m[2]) < 0) return;
+    if(screenSlot() !== p.slot || frameIn(p.slot) !== p.frame || e.source !== p.frame.contentWindow) return;
+    pending = null; clearTimeout(p.timer);
+    p.done(m[2]);
+  });
+
+  function clarifyGate(){
+    clearSlot('gate');                                   /* the words are discarded; nothing was used */
+    var s = slotEl('gate'), c = s && s.querySelector('.wi-clarify');
+    if(c){ c.textContent = CLARIFY; c.hidden = false; }
+  }
+  /* "Use my words instead of a choice": commit on this explicit action, then act on the fixed code. */
+  function useWords(n){
+    if(screenSlot() !== n) return;
+    var s = slotEl(n), u = s && s.querySelector('.wi-use');
+    if(u) u.disabled = true;
+    ask(n, function(code){
+      if(u) u.disabled = false;
+      if(code === null){ setHint(n, HINT_RETRY); return; }
+      if(code === 'b'){ setHint(n, HINT_BLANK); return; }
+      if(n === 'gate'){
+        if(code === 'rl') chooseGate('relationship');
+        else if(code === 'sg') chooseGate('single');
+        else clarifyGate();                              /* not clear: show the two original choices again */
+        return;
+      }
+      labels[key('quiz')] = (code === 'ms' || code === 'pa' || code === 'ai') ? code : 'n';   /* unclear words are remembered as 'n' so the book falls back to generic */
+      answerInOwnWords();                                /* nonblank words are the answer; never scored */
+    });
+  }
+
+  /* ---- Stage 3: book openings (memory only) ----
+     Evidence = fixed codes only: the codes held above for own-words answers and the final prompt, plus the pattern
+     tag (sig) that the quiz source itself puts on a few preset choices. A saved answer is matched to its choice in
+     the CURRENT question source by exact label, and the tag is read from that source choice, never from scores.
+     Nothing here reads, stores or sends any text or label. */
+  function presetCode(entry, i){
+    var q = cfg().questions[i], opts = q && q.options, k, sig;
+    if(!entry || typeof entry !== 'object' || typeof entry.label !== 'string' || !opts) return '';
+    for(k = 0; k < opts.length; k++){
+      if(opts[k].label === entry.label){
+        sig = opts[k].sig;
+        return (sig === 'ms' || sig === 'pa' || sig === 'ai') ? sig : '';
+      }
+    }
+    return '';
+  }
+  /* One category (ms|pa|ai) or '' (generic). Generic unless the run is complete, at least one clear signal exists,
+     every own-words signal is clear, and all signals (own words and preset) agree. */
+  function category(){
+    var n = cfg().questions.length, codes = [], i, e, c;
+    if(!Array.isArray(answersHistory) || n < 1 || answersHistory.length !== n) return '';
+    for(i = 0; i < n; i++){
+      e = answersHistory[i];
+      if(e && e.unscored === true){
+        c = labels['q' + i];
+        if(c !== 'ms' && c !== 'pa' && c !== 'ai') return '';       /* unclear or missing */
+        codes.push(c);
+      } else {
+        c = presetCode(e, i);
+        if(c) codes.push(c);
+      }
+    }
+    if(labels.f === 'n') return '';
+    if(labels.f === 'ms' || labels.f === 'pa' || labels.f === 'ai') codes.push(labels.f);
+    if(!codes.length) return '';
+    for(i = 1; i < codes.length; i++){ if(codes[i] !== codes[0]) return ''; }
+    return codes[0];
+  }
+  /* Plain text only, using chapter and bonus names exactly as the contents list on this page shows them.
+     No images, so no request differs by category. */
+  var OPENINGS = {
+    ms: { title: 'If his signals are mixed',
+          text: 'The contents list on this page includes chapter 6, What Men Secretly Notice, and the bonus 7 Signs He\u2019s Becoming Emotionally Attached.' },
+    pa: { title: 'If he seems to be pulling away',
+          text: 'The contents list on this page includes chapter 5, Psychology of Scarcity, chapter 7, Common Mistakes That Push Him Away, and chapter 8, How to Stay on His Mind.' },
+    ai: { title: 'If you\u2019re usually the one reaching out',
+          text: 'The contents list on this page opens with chapter 1, Stop Chasing \u2013 The Attraction Killer, and chapter 2, The Power of Mystery.' }
+  };
+  function clearOpening(){
+    var box = document.getElementById('bookOpening');
+    if(!box) return null;
+    while(box.firstChild) box.removeChild(box.firstChild);
+    box.hidden = true;
+    return box;
+  }
+  /* Called on every book render. Only an explicit completed-run arrival, in English, with one clear category shows
+     an opening; every other case clears it so the ordinary page is exactly as shipped. */
+  function renderOpening(){
+    var box = clearOpening(), cat = '', spec, k, h, p;
+    if(!box) return;
+    if(bookArrival === true && currentScreenName === 'buy' && LANG === 'en') cat = category();
+    if(!cat || !Object.prototype.hasOwnProperty.call(OPENINGS, cat)) return;
+    spec = OPENINGS[cat];
+    k = document.createElement('p'); k.className = 'mho-opening-kicker'; k.textContent = 'What the guide covers';
+    h = document.createElement('h2'); h.className = 'mho-opening-title'; h.textContent = spec.title;
+    p = document.createElement('p'); p.className = 'mho-opening-text'; p.textContent = spec.text;
+    box.appendChild(k); box.appendChild(h); box.appendChild(p);
+    box.hidden = false;
+  }
+
+  window.WI = {
+    /* every screen change discards all typed text; the final prompt gets its frame on entry */
+    sync: function(name){
+      if(name !== 'buy') clearOpening();   /* Stage 3: the opening never outlives the book page */
+      NAMES.forEach(clearSlot);
+      finishing = false;
+      Array.prototype.forEach.call(document.querySelectorAll('.wi-clarify'), function(c){ c.hidden = true; });
+      if(name === 'gate' || name === 'landing' || name === 'landing-single') labels = {};
+      if(name === 'writein' || name === 'quiz') delete labels.f;
+      if(name === 'writein') mount('final');
+    },
+    /* a new question is showing: discard the old box and any code from it */
+    reset: function(){ clearSlot('quiz'); delete labels[key('quiz')]; },
+    /* an option was tapped (or words were used): discard the text now, keep the layout steady during the hand-off */
+    drop: function(){
+      cancelPending();
+      var s = slotEl('quiz'), box = s && s.querySelector('.wi-box'), f = box && box.querySelector('iframe');
+      if(f){ box.style.height = box.offsetHeight + 'px'; f.remove(); }
+      if(s) s.style.visibility = 'hidden';
+    },
+    use: useWords,
+    renderOpening: renderOpening,
+    /* Skip discards the final text and category. Continue commits its category (if clear) first, then leaves. */
+    finish: function(how){
+      if(currentScreenName !== 'writein' || finishing) return;
+      finishing = true;
+      if(how !== 'continue'){ delete labels.f; clearSlot('final'); goTo('loading'); return; }
+      ask('final', function(code){
+        if(code === 'ms' || code === 'pa' || code === 'ai') labels.f = code;
+        else if(code === 'b') delete labels.f;
+        else labels.f = 'n';                             /* unclear, or no reply: remembered as 'n' (generic book) */
+        goTo('loading');
+      });
+    }
+  };
+
+  window.addEventListener('pagehide', function(){ cancelPending(); NAMES.forEach(clearSlot); labels = {}; });
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted && typeof currentScreenName === 'string' && currentScreenName) WI.sync(currentScreenName);
+  });
+
+  build();
+  if(typeof currentScreenName === 'string' && currentScreenName) WI.sync(currentScreenName);
 })();
 </script>
 </body>
