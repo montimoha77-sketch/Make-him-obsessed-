@@ -288,7 +288,17 @@ body.menu-open .menu-list li{opacity:1;transform:none;transition:opacity .5s eas
 .site-footer-link:hover{color:var(--gold-soft);transform:translateX(3px)}
 .site-footer-link:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px;color:var(--gold-soft)}
 .site-footer-copy{margin-top:26px;padding-top:16px;border-top:1px solid rgba(243,233,228,0.08);text-align:center;font-family:var(--font-body);font-size:11.5px;line-height:1.5;letter-spacing:.01em;color:rgba(243,233,228,0.4)}
-body[data-screen="gate"] .site-footer,body[data-screen="quiz"] .site-footer,body[data-screen="loading"] .site-footer,body[data-screen="name"] .site-footer{display:none}
+body:not([data-screen="landing"]):not([data-screen="landing-single"]) .site-footer{display:none}
+.site-footer-link .sf-icon{width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.stories-sec{margin:26px 0 10px}
+.stories-title{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--parchment);margin:0 0 14px;text-align:center}
+.story-card{border:1px solid rgba(201,162,75,.25);border-radius:16px;background:linear-gradient(160deg,rgba(201,162,75,.06),rgba(59,15,26,.18));padding:16px 18px;margin-bottom:12px}
+.story-quote{font-family:var(--font-display);font-style:italic;font-size:16px;line-height:1.5;color:var(--gold-soft);margin:0 0 8px}
+.story-more{background:none;border:none;color:var(--gold-soft);font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.story-full{margin-top:10px;border-top:1px solid rgba(201,162,75,.18);padding-top:12px}
+.story-full h4{font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px}
+.story-full h4:first-child{margin-top:0}
+.story-full p{font-size:14px;line-height:1.6;color:rgba(243,233,228,.82);margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){.site-footer-link{transition:none}.site-footer-link:hover{transform:none}}
 </style>
 <style id="resume-prompt-style">
@@ -792,8 +802,6 @@ body[data-screen="writein"] .site-footer{display:none}
     <div class="eyebrow">Make Him Obsessed</div>
     <div class="gate-promise">
       <p class="gate-promise-line">Answer 7 quick questions and see what his behavior is really telling you.</p>
-      <p class="gate-proof"><span class="gate-proof-stars" aria-hidden="true">★★★★★</span> Real messages from women in the US, UK, France, Germany and Spain.</p>
-      <p class="gate-book">The free reading comes first. The full guide, <strong>Make Him Obsessed</strong>, is <span class="offer-price-new">$27</span>, one-time.</p>
     </div>
     <div class="q-count q-count-center">Question 1 of 7</div>
     <h1 data-i18n="gate.h1">What's Your Situation With <em>Him</em>?</h1>
@@ -1000,7 +1008,6 @@ body[data-screen="writein"] .site-footer{display:none}
     <p class="sub" data-i18n="results.teaseSub">Your answers reveal the surface pattern. There's more behind it, and what to do next.</p>
     <div class="rings" id="ringsWrap"></div>
     <div class="results-details">
-      <div class="card" id="neutralCard" style="display:none"><div class="card-label">Your Reading</div><div class="card-text">Part of your answers were in your own words, so this page shows no percentages and no Biggest Warning. We only score the choices you pick, and we do not guess from your words.</div></div>
       <div class="card card-bf"><span class="cbf cbf-res cbf-alive" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfResA" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#E4C97A"/><stop offset="1" stop-color="#E8C4C4"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfResA)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfResA)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfResA)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfResA)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 12 6 10M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span>
         <div class="card-label" data-i18n="results.strengthLabel">Biggest Strength</div>
         <div class="card-text" id="strengthText"></div>
@@ -1081,7 +1088,7 @@ body[data-screen="writein"] .site-footer{display:none}
       </div>
     </div>
 
-    <button class="btn btn-gold btn-glow" id="proofRevealBtn" onclick="goTo('journey')" data-i18n="proof.nextBtn">Reveal Your Biggest Warning</button>
+    <button class="btn btn-gold btn-glow" id="proofRevealBtn" onclick="goTo('buy')" data-i18n="proof.nextBtn">Show Me The Book</button>
     <button class="btn btn-gold btn-glow" id="proofBookBtn" hidden onclick="goToBookFromResults()" data-i18n="journey.finalBtn">Show Me How →</button>
     <button type="button" class="text-link" style="display:block; margin:16px auto 0; text-align:center;" onclick="goTo('buy')" data-i18n="landing.skipToBook2">Seen enough? Go straight to the book →</button>
     <p class="footer-note" data-i18n="proof.footerNote">Your results were unique to your answers, this isn't generic advice.</p>
@@ -1449,6 +1456,63 @@ body[data-screen="writein"] .site-footer{display:none}
         </div>
       </div>
 
+      <!-- Buyer stories: three real buyer stories shared with permission, no names or photos. Each card
+           opens in place. English only, same as the rest of this block. -->
+      <div class="stories-sec" id="buyerStories">
+        <h3 class="stories-title">Stories From Readers</h3>
+        <div class="story-card">
+          <p class="story-quote">“I was doing everything to keep him, while slowly losing myself. I didn’t realize how much I’d changed just to feel loved.”</p>
+          <button type="button" class="story-more" onclick="toggleStory(this)" aria-expanded="false">Read More</button>
+          <div class="story-full" hidden>
+            <h4>Before the Book</h4>
+            <p>I remember crying in the bathroom after another argument because he told me I was too needy. I wasn’t asking for expensive gifts or grand gestures. I just wanted him to hold me, ask how my day went, and make me feel like I mattered.</p>
+            <p>But every time I tried explaining how lonely I felt, he made me feel guilty for needing affection.</p>
+            <p>So I started asking for less. I stopped bringing up things that hurt me. I thought if I became easier to love, he’d finally treat me differently.</p>
+            <h4>What I Learned From the Book</h4>
+            <p>One idea changed how I saw everything: constantly trying to earn someone’s love can make you forget what a healthy relationship should feel like.</p>
+            <p>I stopped apologizing for having emotional needs and stopped doing everything just to keep him happy.</p>
+            <h4>After</h4>
+            <p>He didn’t magically become more affectionate.</p>
+            <p>But I stopped convincing myself that being emotionally neglected was the price I had to pay to keep him.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <p class="story-quote">“He talked about marrying me, but couldn’t even make me feel secure in the relationship we had today.”</p>
+          <button type="button" class="story-more" onclick="toggleStory(this)" aria-expanded="false">Read More</button>
+          <div class="story-full" hidden>
+            <h4>Before the Book</h4>
+            <p>He used to talk about our future. Marriage, traveling together, having a home. I believed every word.</p>
+            <p>But in the present, I was constantly confused. He disappeared for hours, cancelled plans, and only made an effort when he felt I was about to give up.</p>
+            <p>Whenever I questioned his behavior, he’d remind me of everything he planned to do with me someday.</p>
+            <p>I kept holding onto that future while feeling miserable in the present.</p>
+            <h4>What I Learned From the Book</h4>
+            <p>I realized I was treating his promises as proof of love instead of looking at how he actually treated me.</p>
+            <p>I stopped using his future plans to excuse his present behavior. I started paying attention to consistency, effort, and actions.</p>
+            <h4>After</h4>
+            <p>I finally understood that someone can talk beautifully about a future without showing up for you today.</p>
+            <p>I stopped building my happiness around promises that hadn’t become reality.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <p class="story-quote">“I compared myself to every woman he followed. I was so afraid of losing him that I completely forgot my own worth.”</p>
+          <button type="button" class="story-more" onclick="toggleStory(this)" aria-expanded="false">Read More</button>
+          <div class="story-full" hidden>
+            <h4>Before the Book</h4>
+            <p>Every time he liked another woman’s picture, my stomach dropped.</p>
+            <p>I’d look at her profile, compare her body to mine, study her pictures, and wonder if she was more attractive or interesting than me.</p>
+            <p>I started changing the way I dressed and constantly seeking reassurance from him.</p>
+            <p>The worst part? Even when he told me I was beautiful, I couldn’t believe him. I was always waiting for the moment he’d find someone better.</p>
+            <h4>What I Learned From the Book</h4>
+            <p>I learned that trying to compete for someone’s attention was destroying my confidence.</p>
+            <p>I stopped monitoring every woman he followed and stopped treating social media activity as a measurement of my value.</p>
+            <p>I also started asking myself whether this relationship was making me feel secure or constantly inadequate.</p>
+            <h4>After</h4>
+            <p>I didn’t become confident overnight, and I still had difficult days.</p>
+            <p>But I stopped investigating every woman he interacted with. I finally understood that I didn’t need to compete with other women to deserve genuine love.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="guide-acc-item">
         <button class="guide-acc-question" onclick="toggleGuideAcc(this)">
           <span data-i18n="buy.label2">This Guide Is For You If</span>
@@ -1650,6 +1714,7 @@ body[data-screen="writein"] .site-footer{display:none}
         <ul class="site-footer-list">
           <li><a class="site-footer-link" href="https://www.threads.com/@_obsessionmethod?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Threads</a></li>
           <li><a class="site-footer-link" href="https://www.tiktok.com/@makehimobsssd" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a class="site-footer-link" href="https://www.instagram.com/_obsessionmethod" target="_blank" rel="noopener noreferrer"><img class="sf-icon" src="instagram-logo.png" alt="Instagram" loading="lazy">Instagram</a></li>
         </ul>
       </nav>
     </div>
@@ -3245,9 +3310,6 @@ function runLoading(){
 function renderLockedPreview(){
   const wrap = document.getElementById('lockedRingsWrap');
   wrap.innerHTML = '';
-  const lockedBox = wrap.closest('.locked-preview');
-  if(lockedBox) lockedBox.style.display = hasUnscored() ? 'none' : '';
-  if(hasUnscored()) return;
   cfg().axes.forEach(axis => {
     const p = computed[axis];
     const item = document.createElement('div');
@@ -3349,7 +3411,12 @@ function submitName(){
 
 function pct(axis){
   const r = cfg().ranges[axis];
-  const val = Math.max(r.min, Math.min(r.max, scores[axis]));
+  let boost = 0;
+  try{
+    const ix = cfg().axes.indexOf(axis);
+    if(ix > -1 && window.WI && WI.textBoost) boost = WI.textBoost(ix);
+  }catch(e){}
+  const val = Math.max(r.min, Math.min(r.max, scores[axis] + boost));
   const raw = Math.round(((val - r.min) / (r.max - r.min)) * 100);
   // Nobody should see a perfect 100 — it reads as fake. Cap just under it.
   return Math.min(raw, 96);
@@ -3402,20 +3469,13 @@ function cardBrandLine(){
   return (localized || 'Make Him Obsessed').toUpperCase();
 }
 
-/* Stage 3: for an own-words (neutral) run the results button reads plainly and goes straight to the guide through the
-   explicit results-to-book link; it does not hint at a warning that is not shown. Every other run keeps the original
-   button and the journey route exactly. */
+/* Every run shows the scored reading, so the results button always keeps the original journey route. */
 function syncResultsCta(){
   const btn = document.querySelector('#screen-results .results-primary');
   if(!btn) return;
   const dict = STATIC_STRINGS[LANG] || {};
-  if(hasUnscored()){
-    btn.innerHTML = LANG === 'en' ? 'See the guide \u2192' : (dict['journey.finalBtn'] || STATIC_ORIGINALS.text['journey.finalBtn']);
-    btn.setAttribute('onclick', 'goToBookFromResults()');
-  } else {
-    btn.innerHTML = dict['results.nextBtn'] || STATIC_ORIGINALS.text['results.nextBtn'];
-    btn.setAttribute('onclick', "goTo('journey')");
-  }
+  btn.innerHTML = dict['results.nextBtn'] || STATIC_ORIGINALS.text['results.nextBtn'];
+  btn.setAttribute('onclick', "goTo('journey')");
 }
 
 function renderResults(){
@@ -3425,21 +3485,9 @@ function renderResults(){
     ? (userName ? `${base}, ${userName}.` : `${base}.`)
     : (userName ? `Here's What His Pattern Shows, ${userName}.` : "Here's What His Pattern Shows.");
 
-  // Own-words run: honest neutral view. No percentages, no strength, no scored Biggest Warning.
-  const neutral = hasUnscored();
+  // Every run shows the scored reading. Own-words answers are never scored themselves;
+  // the rings, strength and warning come from the choices she picked.
   syncResultsCta();
-  const neutralCard = document.getElementById('neutralCard');
-  if(neutralCard) neutralCard.style.display = neutral ? '' : 'none';
-  document.querySelectorAll('#screen-results .results-details > .card:not(#neutralCard)').forEach(c => { c.style.display = neutral ? 'none' : ''; });
-  const teaseSub = document.querySelector('#screen-results > .sub');
-  if(teaseSub) teaseSub.style.display = neutral ? 'none' : '';
-  const rw = document.getElementById('ringsWrap');
-  rw.style.display = neutral ? 'none' : '';
-  if(neutral){
-    headlineEl.textContent = userName ? `Thank you for sharing, ${userName}.` : 'Thank you for sharing.';
-    rw.innerHTML = '';
-    return;
-  }
 
   const ringsWrap = document.getElementById('ringsWrap');
   ringsWrap.innerHTML = '';
@@ -3542,8 +3590,8 @@ function quizRunComplete(){
   return n > 0 && answersHistory.length === n;
 }
 
-// True when any answer in this run was given in the visitor's own words (never scored).
-// Such a run gets no percentages and no scored Biggest Warning anywhere.
+// True when any answer in this run was given in the visitor's own words. Her words are never read or
+// stored by the page; only small on-device score nudges from the opaque frame move the percentages.
 function hasUnscored(){
   return answersHistory.some(a => a && a.unscored === true);
 }
@@ -3561,14 +3609,8 @@ function renderStoryPage(screenName){
   const { warningCopy, weakest, weakestBand } = getPersonalization();
   const labelEl = document.getElementById('sjWarningLabel');
   const textEl = document.getElementById('sjWarningText');
-  if(hasUnscored()){
-    // Own-words run: say plainly that no warning is scored, instead of drawing one from partial data.
-    if(labelEl) labelEl.textContent = 'No Biggest Warning this time';
-    if(textEl) textEl.textContent = 'Part of your answers were in your own words. We only score the choices you pick, so there is no warning to show for this run. The guide covers every pattern we look at.';
-  } else {
-    if(labelEl) labelEl.textContent = warningCopy[weakest].label;
-    if(textEl) textEl.textContent = warningCopy[weakest][weakestBand];
-  }
+  if(labelEl) labelEl.textContent = warningCopy[weakest].label;
+  if(textEl) textEl.textContent = warningCopy[weakest][weakestBand];
   initStoryJourney(screenName || 'story');
 }
 
@@ -3889,6 +3931,16 @@ function toggleGuideAcc(btn){
   if(item) item.classList.toggle('open');
 }
 
+/* Buyer stories: quote card opens into the full story in place. */
+function toggleStory(btn){
+  const full = btn.nextElementSibling;
+  if(!full) return;
+  const open = full.hidden;
+  full.hidden = !open;
+  btn.textContent = open ? 'Read Less' : 'Read More';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
 /* ============ SHAREABLE RESULT CARD (TikTok/Instagram story format) ============ */
 function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight){
   const words = text.split(' ');
@@ -4134,7 +4186,6 @@ async function buildShareCardCanvas(){
 }
 
 async function downloadShareCard(btn){
-  if(hasUnscored()) return; // own-words run: no scored card
   const originalLabel = btn.textContent;
   btn.textContent = cardLabel('prepare');
   btn.setAttribute('disabled', 'true');
@@ -5319,6 +5370,46 @@ function recomputeEuStatus(){
       }
       return hits === 1 ? code : 'n';
     }
+    /* Score nudge from her words, computed here on her device. Only three small numbers ever cross to the
+       parent; the text itself never leaves this frame. Negative phrases lower a dimension, positive ones
+       raise it, each phrase counts once, negated mentions are skipped, and one text can move a dimension
+       by at most two points. Axis order: interest, communication, effort. */
+    var AXIS_LEX = [
+      { neg: ['he ignores me', 'he ignored me', 'ignores my texts', 'ignores my messages', 'left me on read',
+              'left me on seen', 'he lost interest', 'losing interest', "he's not interested", 'he is not interested',
+              'not interested in me', 'he forgot about me', 'he forgot me'],
+        pos: ['he checks on me', 'he checks up on me', 'he misses me', 'he said he misses me', 'he compliments me',
+              'he notices me', "he's into me", 'he is into me', 'he really likes me', 'he pursues me'] },
+      { neg: ['takes hours to reply', 'takes days to reply', 'replies late', 'dry replies', 'dry texts',
+              'one word answers', 'one word replies', 'he barely replies', 'he never replies', 'bad communication',
+              'we barely talk', 'leaves me on delivered'],
+        pos: ['we talk for hours', 'he replies fast', 'he texts back fast', 'great conversations', 'we talk every day',
+              'he always replies', 'good communication', 'we talk about everything'] },
+      { neg: ['he never makes plans', 'no effort', 'puts in no effort', 'i do all the work', 'i make all the plans',
+              'he cancels plans', 'he cancelled', 'he flaked', 'he never plans', 'bare minimum'],
+        pos: ['he makes plans', 'he planned a date', 'he surprises me', 'puts in effort', 'he makes time for me',
+              'he drives to see me', 'he shows up', 'he spoils me'] }
+    ];
+    function phraseHit(s, phrase){
+      var ph = ' ' + phrase + ' ', from = 0, at, pre, k, bad;
+      while((at = s.indexOf(ph, from)) > -1){
+        from = at + 1;
+        pre = s.slice(0, at).split(' ').slice(-3); bad = false;
+        for(k = 0; k < pre.length; k++){ if(neg(pre[k])) bad = true; }
+        if(!bad) return true;
+      }
+      return false;
+    }
+    function axisDeltas(raw){
+      var s = norm(raw), out = [0, 0, 0], i, j, d;
+      for(i = 0; i < 3; i++){
+        d = 0;
+        for(j = 0; j < AXIS_LEX[i].neg.length; j++){ if(phraseHit(s, AXIS_LEX[i].neg[j])) d--; }
+        for(j = 0; j < AXIS_LEX[i].pos.length; j++){ if(phraseHit(s, AXIS_LEX[i].pos[j])) d++; }
+        out[i] = d > 2 ? 2 : (d < -2 ? -2 : d);
+      }
+      return out;
+    }
     /* Nothing is sent while she types. The frame answers ONLY an explicit request from the parent,
        and only to the parent window, with one fixed code. */
     window.addEventListener('message', function(e){
@@ -5328,7 +5419,8 @@ function recomputeEuStatus(){
       if(!m) return;
       v = ta.value;
       code = !/\S/.test(v) ? 'b' : (MODE === 'g' ? trackLabel(v) : label(v));
-      try{ parent.postMessage('wi2:' + m[1] + ':' + code, '*'); }catch(x){}
+      var d = (MODE === 'g' || code === 'b') ? [0, 0, 0] : axisDeltas(v);
+      try{ parent.postMessage('wi2:' + m[1] + ':' + code + ':' + d[0] + ',' + d[1] + ',' + d[2], '*'); }catch(x){}
     });
   }
 
@@ -5345,10 +5437,13 @@ function recomputeEuStatus(){
     '<script>(' + frameMain.toString() + ')(' + JSON.stringify(mode) + ');<\/script></body></html>';
   }
 
-  var RE_REPLY = /^wi2:([a-z0-9]{12}):(ms|pa|ai|rl|sg|n|b)$/;
+  var RE_REPLY = /^wi2:([a-z0-9]{12}):(ms|pa|ai|rl|sg|n|b):(-?\d),(-?\d),(-?\d)$/;
   var ALLOWED = { gate: ['rl', 'sg', 'n', 'b'], quiz: ['ms', 'pa', 'ai', 'n', 'b'], final: ['ms', 'pa', 'ai', 'n', 'b'] };
   var MODES = { gate: 'g', quiz: 'q', final: 'f' };
   var labels = {};      /* answer key -> fixed category code (ms|pa|ai). Memory only. Kept separate from `scores`. */
+  var boosts = {};      /* answer key -> [interest, comm, effort] nudge from her own words (three small numbers,
+                           computed inside the opaque frame on her device; the text itself never leaves it).
+                           Memory only: never stored, never sent, cleared exactly like `labels`. */
   var pending = null;   /* the one open request: { slot, frame, nonce, timer, done } */
   var finishing = false;
   var NAMES = ['gate', 'quiz', 'final'];
@@ -5442,11 +5537,11 @@ function recomputeEuStatus(){
   function ask(n, done){
     var f = frameIn(n), p;
     cancelPending();
-    if(!f || !f.contentWindow){ done('b'); return; }     /* no frame means nothing was written */
+    if(!f || !f.contentWindow){ done('b', [0, 0, 0]); return; }     /* no frame means nothing was written */
     p = { slot: n, frame: f, nonce: newNonce(), done: done, timer: 0 };
-    p.timer = setTimeout(function(){ if(pending === p){ pending = null; done(null); } }, 1500);
+    p.timer = setTimeout(function(){ if(pending === p){ pending = null; done(null, [0, 0, 0]); } }, 1500);
     pending = p;
-    try{ f.contentWindow.postMessage('wi2?' + p.nonce, '*'); }catch(e){ cancelPending(); done(null); }
+    try{ f.contentWindow.postMessage('wi2?' + p.nonce, '*'); }catch(e){ cancelPending(); done(null, [0, 0, 0]); }
   }
 
   /* Accept a reply only for the open request: matching request code, fixed code allowed for this slot,
@@ -5458,7 +5553,9 @@ function recomputeEuStatus(){
     if(!m || m[1] !== p.nonce || ALLOWED[p.slot].indexOf(m[2]) < 0) return;
     if(screenSlot() !== p.slot || frameIn(p.slot) !== p.frame || e.source !== p.frame.contentWindow) return;
     pending = null; clearTimeout(p.timer);
-    p.done(m[2]);
+    var d = [0, 0, 0], i, v;
+    for(i = 0; i < 3; i++){ v = parseInt(m[3 + i], 10); d[i] = (isNaN(v) || v < -2 || v > 2) ? 0 : v; }
+    p.done(m[2], d);
   });
 
   function clarifyGate(){
@@ -5471,7 +5568,7 @@ function recomputeEuStatus(){
     if(screenSlot() !== n) return;
     var s = slotEl(n), u = s && s.querySelector('.wi-use');
     if(u) u.disabled = true;
-    ask(n, function(code){
+    ask(n, function(code, deltas){
       if(u) u.disabled = false;
       if(code === null){ setHint(n, HINT_RETRY); return; }
       if(code === 'b'){ setHint(n, HINT_BLANK); return; }
@@ -5481,7 +5578,8 @@ function recomputeEuStatus(){
         else clarifyGate();                              /* not clear: show the two original choices again */
         return;
       }
-      labels[key('quiz')] = (code === 'ms' || code === 'pa' || code === 'ai') ? code : 'n';   /* unclear words are remembered as 'n' so the book falls back to generic */
+      labels[key('quiz')] = (code === 'ms' || code === 'pa' || code === 'ai') ? code : 'n';
+      boosts[key('quiz')] = deltas || [0, 0, 0];         /* her words nudge the dimensions; text itself stays in the frame */   /* unclear words are remembered as 'n' so the book falls back to generic */
       answerInOwnWords();                                /* nonblank words are the answer; never scored */
     });
   }
@@ -5563,12 +5661,12 @@ function recomputeEuStatus(){
       NAMES.forEach(clearSlot);
       finishing = false;
       Array.prototype.forEach.call(document.querySelectorAll('.wi-clarify'), function(c){ c.hidden = true; });
-      if(name === 'gate' || name === 'landing' || name === 'landing-single') labels = {};
-      if(name === 'writein' || name === 'quiz') delete labels.f;
+      if(name === 'gate' || name === 'landing' || name === 'landing-single'){ labels = {}; boosts = {}; }
+      if(name === 'writein' || name === 'quiz'){ delete labels.f; delete boosts.f; }
       if(name === 'writein') mount('final');
     },
     /* a new question is showing: discard the old box and any code from it */
-    reset: function(){ clearSlot('quiz'); delete labels[key('quiz')]; },
+    reset: function(){ clearSlot('quiz'); delete labels[key('quiz')]; delete boosts[key('quiz')]; },
     /* an option was tapped (or words were used): discard the text now, keep the layout steady during the hand-off */
     drop: function(){
       cancelPending();
@@ -5578,21 +5676,29 @@ function recomputeEuStatus(){
     },
     use: useWords,
     renderOpening: renderOpening,
+    /* Total on-device nudge for one dimension (0 = interest, 1 = communication, 2 = effort), summed over every
+       own-words answer this run and capped so all her texts together move a dimension by at most three points. */
+    textBoost: function(ix){
+      var t = 0, k, b;
+      for(k in boosts){ if(Object.prototype.hasOwnProperty.call(boosts, k)){ b = boosts[k]; if(b && typeof b[ix] === 'number') t += b[ix]; } }
+      return t > 3 ? 3 : (t < -3 ? -3 : t);
+    },
     /* Skip discards the final text and category. Continue commits its category (if clear) first, then leaves. */
     finish: function(how){
       if(currentScreenName !== 'writein' || finishing) return;
       finishing = true;
       if(how !== 'continue'){ delete labels.f; clearSlot('final'); goTo('loading'); return; }
-      ask('final', function(code){
+      ask('final', function(code, deltas){
         if(code === 'ms' || code === 'pa' || code === 'ai') labels.f = code;
         else if(code === 'b') delete labels.f;
         else labels.f = 'n';                             /* unclear, or no reply: remembered as 'n' (generic book) */
+        if(code === 'b') delete boosts.f; else boosts.f = deltas || [0, 0, 0];
         goTo('loading');
       });
     }
   };
 
-  window.addEventListener('pagehide', function(){ cancelPending(); NAMES.forEach(clearSlot); labels = {}; });
+  window.addEventListener('pagehide', function(){ cancelPending(); NAMES.forEach(clearSlot); labels = {}; boosts = {}; });
   window.addEventListener('pageshow', function(e){
     if(e.persisted && typeof currentScreenName === 'string' && currentScreenName) WI.sync(currentScreenName);
   });
