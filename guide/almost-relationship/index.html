@@ -103,7 +103,6 @@ h1,h2,h3,.brand{font-family:var(--serif);font-weight:600}
 .cta.secondary,.cta.secondary:visited,.cta.secondary:hover{color:#E4C97A;background:transparent;border-color:#C9A24B;box-shadow:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E4C97A;outline-offset:3px}
 </style>
-<meta name="guide-backend" content="https://guides.makehimobsessed.online/almost-relationship">
 <style>#sections {white-space:pre-line} [hidden], #gate-panel:has(form[hidden]) {display:none!important}</style><style>.tile+.tile{margin-top:1rem} #signup button.cta{margin-top:1rem}</style><style id="guide-main-look">
 /* ===== Match the main page: background, particles, motion, buttons, butterflies ===== */
 :root{--ink:#0F0B0D;--wine:#3B0F1A;--gold-soft:#E4C97A;--blush:#E8C4C4}
@@ -235,6 +234,57 @@ input[type=email]{font-family:'Manrope',sans-serif;font-size:15px}
 .site-footer p{font-size:11.5px;line-height:1.6;color:rgba(243,233,228,.45)}
 @media(min-width:40rem){body{font-size:15px}.lede,.intro .lede{font-size:16px}.cta{font-size:15px}}
 </style>
+<meta name="guide-sheet-url" content="">
+<style id="guide-content-style">
+/* Guide content cards: same look as the main page cards */
+.g-flow{display:flex;flex-direction:column;gap:18px;margin:0 0 2rem}
+.g-card{position:relative;padding:20px 18px 22px;border:1px solid rgba(201,162,75,.32);border-radius:16px;
+background:linear-gradient(160deg,rgba(201,162,75,.10),rgba(59,15,26,.22));box-shadow:0 14px 28px -18px rgba(0,0,0,.65)}
+.g-count{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.g-count::before{content:'';width:18px;height:1px;background:var(--gold);display:inline-block}
+.g-card h2{margin:0 0 .85rem}
+.g-card p{margin:0 0 1rem;font-family:'Manrope',sans-serif;font-size:15px;line-height:1.65;color:rgba(243,233,228,.88)}
+.g-card p:last-child{margin-bottom:0}
+.g-card .g-lead{font-size:16px;font-weight:600;color:var(--gold-soft)}
+.g-label{margin:1.25rem 0 .6rem!important;font-size:10.5px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)!important;line-height:1.4!important}
+.g-key{margin:1.1rem 0!important;padding:13px 16px;border-radius:14px;background:rgba(201,162,75,.08);border:1px solid rgba(201,162,75,.25);color:var(--gold-soft)!important;font-weight:600}
+.g-key .g-label{margin:0 0 .4rem!important}
+.g-key p{margin:0}
+.g-say{margin:.4rem 0 1.1rem;padding:14px 16px 14px 18px;border-left:3px solid var(--gold);border-radius:0 14px 14px 0;background:rgba(243,233,228,.05)}
+.g-say p{margin:0;font-size:16px;font-weight:600;line-height:1.6;color:var(--parchment)}
+.g-card .g-close{margin-top:1.25rem;text-align:center;font-weight:700;font-size:15.5px;line-height:1.6;color:var(--gold-soft)}
+.g-list,.g-steps{list-style:none;margin:.2rem 0 1.1rem;padding:0;display:flex;flex-direction:column;gap:13px}
+.g-list li,.g-steps li{position:relative;padding-left:40px;font-family:'Manrope',sans-serif;font-size:15px;line-height:1.55;color:rgba(243,233,228,.9)}
+.g-list li::before{content:'✓';position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(201,162,75,.55);background:rgba(201,162,75,.1);color:var(--gold-soft);font-size:12px;font-weight:800}
+.g-list.q li::before{content:'?';font-size:13px}
+.g-steps{counter-reset:gs}
+.g-steps li{counter-increment:gs}
+.g-steps li::before{content:counter(gs);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#0F0B0D;font-size:13px;font-weight:800;box-shadow:0 0 12px rgba(201,162,75,.45)}
+.g-steps li strong{display:block;font-weight:700;color:var(--gold-soft)}
+.g-steps li span{display:block;margin-top:2px;color:rgba(243,233,228,.82)}
+.g-compare{display:grid;grid-template-columns:1fr 1fr;margin:.9rem 0 1.2rem;border:1px solid rgba(201,162,75,.3);border-radius:14px;overflow:hidden}
+.g-compare>div{padding:12px 14px;font-family:'Manrope',sans-serif;font-size:14px;line-height:1.45;color:rgba(243,233,228,.85);border-top:1px solid rgba(243,233,228,.08)}
+.g-compare>div:nth-child(odd){border-right:1px solid rgba(243,233,228,.08)}
+.g-compare>.h{border-top:0;background:rgba(201,162,75,.1);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.g-compare>.c{color:var(--gold-soft);font-weight:600}
+.g-notes p{margin:0 0 .5rem}
+.g-pdf{margin:0 0 18px}.g-pdf .cta{margin-top:1rem}#status{min-height:1.4em;margin:.75rem 0 1.5rem;font-family:'Manrope',sans-serif;font-size:13.5px;line-height:1.5;color:var(--gold-soft);text-align:center}.gate{margin-bottom:1rem}
+.g-pdf h2{margin-top:0}
+.g-pdf form{margin-top:.25rem}
+.g-pdf .cta{margin-top:1rem}
+#pdf-status{min-height:1.4em;margin:.75rem 0 0;font-family:'Manrope',sans-serif;font-size:13.5px;line-height:1.5;color:var(--gold-soft);text-align:center}
+.g-book{margin:0 0 3.5rem;text-align:center}
+.g-book h2{margin:0 0 .6rem}
+.g-book p{margin:0 0 1.25rem}
+.g-book .g-count{justify-content:center}
+.g-book .g-count::before{display:none}
+.g-book .cta{margin:0 auto}
+@media(min-width:40rem){.g-card{padding:26px 26px 28px}.g-book .cta{width:auto;min-width:16rem}}
+/* scroll reveal (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 <div class="particles" aria-hidden="true">
@@ -252,26 +302,58 @@ input[type=email]{font-family:'Manrope',sans-serif;font-size:15px}
 <main id="main">
 <div class="wrap">
 <p class="crumb"><a href="/guide/">All free guides</a></p>
-<section class="intro" aria-labelledby="topic-title"><h1 id="topic-title">The Almost-Relationship Guide</h1><p class="lede">Get the free guide.</p><hr class="rule"></section>
-<section class="gate" aria-labelledby="gate-title" id="gate-panel"><h2 id="gate-title">Unlock this free guide</h2>
-<p>Your address is saved to unlock this free guide. This is not a marketing signup.</p>
-<form id="signup" aria-describedby="status"><label for="email">Email address</label>
-<input id="email" name="email" type="email" required maxlength="254" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false">
-<button class="cta" type="submit">Save address and unlock<span class="cbf cbf-small cbf-small-b" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfRoseSubmit" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6DAD6"/><stop offset=".55" stop-color="#E8C4C4"/><stop offset="1" stop-color="#E4C97A"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfRoseSubmit)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfRoseSubmit)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfRoseSubmit)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfRoseSubmit)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></button></form>
-<span class="cbf cbf-big" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfGoldGate" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#E4C97A"/><stop offset="1" stop-color="#E8C4C4"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfGoldGate)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfGoldGate)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfGoldGate)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfGoldGate)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></section><p id="status" role="status" aria-live="polite"></p>
-<section id="reader" hidden aria-label="Free guide: The Almost-Relationship Guide"><article id="sections"></article>
-<section class="next-step" aria-label="Next step"><div class="actions"><button id="pdf" class="cta secondary" type="button" data-filename="almost-relationship-guide.pdf">Download the PDF</button><a class="cta" href="https://makehimobsessed.online/book">Explore the paid book<span class="cbf cbf-small cbf-small-b" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfRoseBook" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6DAD6"/><stop offset=".55" stop-color="#E8C4C4"/><stop offset="1" stop-color="#E4C97A"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfRoseBook)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfRoseBook)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfRoseBook)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfRoseBook)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></a></div></section></section>
-<script src="/guide/reader.js" defer></script>
+<section class="intro" aria-labelledby="topic-title"><h1 id="topic-title">The Almost-Relationship Guide</h1><p class="lede">Stop guessing where you stand. Start understanding what his actions are telling you.</p><p class="blurb">How to understand his intentions, stop guessing, and decide what to do next.</p><hr class="rule"></section>
+<section class="gate" aria-labelledby="gate-title" id="gate"><h2 id="gate-title">Unlock this free guide</h2><p>Your address is saved to unlock this free guide. This is not a marketing signup.</p><form id="signup" data-guide="The Almost-Relationship Guide" novalidate><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"><button class="cta" type="submit">Save address and unlock<span class="cbf cbf-small cbf-small-b" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfRoseGate" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6DAD6"/><stop offset=".55" stop-color="#E8C4C4"/><stop offset="1" stop-color="#E4C97A"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfRoseGate)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfRoseGate)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfRoseGate)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfRoseGate)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></button></form><span class="cbf cbf-big" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfGoldGate" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6E2A6"/><stop offset=".55" stop-color="#E4C97A"/><stop offset="1" stop-color="#E8C4C4"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfGoldGate)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfGoldGate)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfGoldGate)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfGoldGate)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></section><p id="status" role="status" aria-live="polite"></p>
+<div id="reader" hidden aria-label="Free guide: The Almost-Relationship Guide">
+<div class="g-flow">
+<article class="g-card reveal"><p class="g-count">02 / 06</p><h2>Are you in an almost-relationship?</h2>
+<p class="g-lead">It feels like a relationship, but when you try to talk about what you are, the answer stays unclear.</p>
+<ul class="g-list"><li>He acts like your boyfriend but avoids the label.</li><li>He gives you affection but avoids talking about commitment.</li><li>You spend time together, but the future is always unclear.</li><li>You feel like a couple but can’t say what you are to each other.</li></ul>
+<div class="g-key"><p class="g-label">Self-check</p><p>How many of these situations do you recognize?</p></div>
+</article>
+<article class="g-card reveal"><p class="g-count">03 / 06</p><h2>Attention vs. commitment</h2>
+<p class="g-lead">Attention can be real. It doesn’t always mean he’s ready to commit.</p>
+<div class="g-compare"><div class="h">Attention</div><div class="h">Commitment</div>
+<div>Texts you often</div><div class="c">Communicates consistently</div>
+<div>Makes spontaneous plans</div><div class="c">Makes room for you in his life</div>
+<div>Says he misses you</div><div class="c">Shows clear intentions</div>
+<div>Enjoys your loyalty</div><div class="c">Discusses mutual expectations</div></div>
+<div class="g-key"><p class="g-label">Slow is not the same as vague</p><p>“I want a relationship with you, and I want to take it slowly” is a clear answer. Changing the subject every time you ask isn’t.</p></div>
+</article>
+<article class="g-card reveal"><p class="g-count">04 / 06</p><h2>Why it’s hard to walk away</h2>
+<ol class="g-steps"><li><strong>You’re waiting for it to be official.</strong><span>It can feel like you’re one good date away from knowing where you stand.</span></li>
+<li><strong>The good moments feel like a reset.</strong><span>A great night can make the uncertainty easier to brush off the next day.</span></li>
+<li><strong>You’re attached to what it could be.</strong><span>The future you picture can feel more real than what’s happening now.</span></li></ol>
+<div class="g-key g-notes"><p class="g-label">Write two lines in your notes</p><p>What I know: We see each other often.</p><p>What I hope: He’ll want a committed relationship with me.</p></div>
+</article>
+<article class="g-card reveal"><p class="g-count">05 / 06</p><h2>How to get clarity</h2>
+<p class="g-lead">Pick a calm moment. Ask what he wants instead of trying to read between the lines.</p>
+<p class="g-label">What you can say</p>
+<div class="g-say"><p>“I enjoy spending time with you, but I want to understand what you’re looking for. Are you interested in building a committed relationship with me, or do you see this differently?”</p></div>
+<p class="g-label">What to pay attention to</p>
+<ul class="g-list q"><li>Does he answer directly?</li><li>Does he respect what you want?</li><li>Do his actions match his answer?</li><li>Does clarity continue after the conversation?</li></ul>
+</article>
+<article class="g-card reveal"><p class="g-count">06 / 06</p><h2>What to do next</h2>
+<ol class="g-steps"><li><strong>Name what you want.</strong><span>Do you want exclusivity, a label, or both?</span></li>
+<li><strong>Don’t treat guesses as promises.</strong><span>Stick to what you’ve both said and agreed to.</span></li>
+<li><strong>Say what you expect.</strong><span>Say what commitment would look like to you.</span></li>
+<li><strong>Watch what he does over time.</strong><span>Check if he follows through on what he said.</span></li>
+<li><strong>Decide if this meets your needs.</strong><span>Choose based on what’s happening now, not what it might become.</span></li></ol>
+<p class="g-close">You don’t have to convince someone to want the same relationship you want.</p>
+</article>
 </div>
-
+<section class="g-card g-pdf reveal" aria-labelledby="pdf-title"><p class="g-count">Optional</p><h2 id="pdf-title">Want this as a PDF?</h2><p>Download a copy to keep.</p><a class="cta secondary" id="pdf-link" href="/guide/almost-relationship/almost-relationship-guide.pdf" download="almost-relationship-guide.pdf">Download the PDF</a></section>
+<section class="gate g-book reveal" aria-labelledby="book-title"><p class="g-count">The paid book</p><h2 id="book-title">How to Make Him Obsessed With You</h2><p>The paid book goes deeper into attraction, emotional connection, and communication.</p><a class="cta" href="https://makehimobsessed.online/book">Explore the paid book<span class="cbf cbf-small cbf-small-b" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><defs><radialGradient id="cbfRoseBook" gradientUnits="userSpaceOnUse" cx="20" cy="20" r="21"><stop offset="0" stop-color="#F6DAD6"/><stop offset=".55" stop-color="#E8C4C4"/><stop offset="1" stop-color="#E4C97A"/></radialGradient></defs><g class="cbf-wings"><path fill="url(#cbfRoseBook)" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path fill="url(#cbfRoseBook)" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/><path fill="url(#cbfRoseBook)" d="M21 19C25 9 34 4 37 9C39 14 33 19 21 21Z"/><path fill="url(#cbfRoseBook)" d="M21 22C31 22 35 30 31 34C27 36 22 29 21 24Z"/><path class="cbf-vein" d="M19 20C14 15 9 11 5 9M19 21C13 18 8 17 4 15M21 20C26 15 31 11 35 9M21 21C27 18 32 17 36 15M19 23C14 25 11 29 9.5 33M21 23C26 25 29 29 30.5 33"/><circle class="cbf-spot" cx="8.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="31.5" cy="10.5" r="1.7"/><circle class="cbf-spot" cx="11" cy="30" r="1.2"/><circle class="cbf-spot" cx="29" cy="30" r="1.2"/></g><ellipse class="cbf-body" cx="20" cy="21" rx="1.3" ry="6.6"/><path class="cbf-ant" d="M20 15C19 11 17 9 15.5 8.5M20 15C21 11 23 9 24.5 8.5"/></svg></span></a></section>
+</div>
+</div>
 </main>
 
 <script id="guide-butterflies">
 (function(){
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if(document.documentElement.classList.contains('lite')) return;
-  var SEL = '.cta,.tile,input[type=email],.gate,.badge';
-  var BIGSEL = '.cta,.tile,.gate,input[type=email],#sections h2';
+  var SEL = '.cta,.tile,input[type=email],.gate,.badge,.g-card';
+  var BIGSEL = '.cta,.tile,.gate,input[type=email],.g-card';
   var COLORS = ['#E4C97A','#E8C4C4','#F3DDA0'];
   var SVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><g class="bf-wings">' +
     '<path class="bf-w" d="M19 19C15 9 6 4 3 9C1 14 7 19 19 21Z"/><path class="bf-w" d="M19 22C9 22 5 30 9 34C13 36 18 29 19 24Z"/>' +
@@ -490,6 +572,61 @@ input[type=email]{font-family:'Manrope',sans-serif;font-size:15px}
     es.forEach(function(e){ e.target.classList.toggle('anim-off', !e.isIntersecting); });
   }, { rootMargin: '60px' });
   document.querySelectorAll('.cbf, .cta, .badge').forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script id="guide-page-script">
+(function(){
+  document.documentElement.classList.add('js');
+  /* scroll reveal */
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    els.forEach(function(e){ io.observe(e); });
+  }
+  /* sign-up gate: saves the email to Google Sheets, then shows the guide */
+  var form = document.getElementById('signup');
+  if(!form) return;
+  var gate = document.getElementById('gate');
+  var reader = document.getElementById('reader');
+  var status = document.getElementById('status');
+  var input = document.getElementById('email');
+  var btn = form.querySelector('button');
+  var meta = document.querySelector('meta[name="guide-sheet-url"]');
+  var KEY = 'mho-guide-unlocked:' + location.pathname.replace(/\/+$/, '');
+  var busy = false;
+  function wasUnlocked(){ try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; } }
+  function remember(){ try { localStorage.setItem(KEY, '1'); } catch(e){} }
+  function openGuide(scroll){
+    gate.hidden = true; status.textContent = ''; reader.hidden = false;
+    if(scroll){ try { reader.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){ window.scrollTo(0, 0); } }
+  }
+  if(wasUnlocked()) openGuide(false);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(busy) return;
+    var email = input.value.trim();
+    input.value = email;
+    if(!email || !input.checkValidity()){ status.textContent = 'Enter a valid email address.'; input.focus(); return; }
+    busy = true; btn.disabled = true; status.textContent = 'Saving…';
+    var SHEET = meta ? (meta.content || '').trim() : '';
+    var send = Promise.resolve();
+    if(SHEET){
+      var body = new URLSearchParams({ email: email, guide: form.getAttribute('data-guide'), page: location.href });
+      send = Promise.race([
+        fetch(SHEET, { method: 'POST', mode: 'no-cors', body: body }),
+        new Promise(function(r){ setTimeout(r, 5000); })
+      ]).catch(function(){});
+    }
+    send.then(function(){
+      input.value = '';
+      remember();
+      openGuide(true);
+    }).then(function(){ busy = false; btn.disabled = false; });
+  });
 })();
 </script>
 </body>
