@@ -5,7 +5,6 @@
 (() => {
   "use strict";
 
-  // Paste your Apps Script Web App URL here (it ends with /exec).
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbw_btSpZ-zjNjrBtRHCkt5N4MuLFeoOQui-5KFQPATML7QahFLBvFHJbGjgc3ty4njKpA/exec";
 
   // Optional: only needed if the guide text / PDF still come from a backend.
@@ -107,11 +106,6 @@
     if (!email.value || !email.checkValidity()) {
       status.textContent = "Enter a valid email address.";
       email.focus();
-      return;
-    }
-
-    if (SHEET_URL.includes("PASTE_YOUR")) {
-      status.textContent = "Email saving isn’t set up yet.";
       return;
     }
 
