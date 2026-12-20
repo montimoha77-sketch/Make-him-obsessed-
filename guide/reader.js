@@ -1,10 +1,16 @@
 // reader.js
 // Load with <script src="reader.js" defer></script>. Keep #status outside #signup and #reader.
-// The shell's CSP needs connect-src for the backend origin.
+// Emails are saved to Google Sheets through a Google Apps Script web app (see google-apps-script.gs).
+// If the page has a Content-Security-Policy, connect-src must allow https://script.google.com and https://script.googleusercontent.com.
 (() => {
   "use strict";
 
-  const backend = document.querySelector('meta[name="guide-backend"]').content.replace(/\/+$/, "");
+  // Paste your Apps Script Web App URL here (it ends with /exec).
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbw_btSpZ-zjNjrBtRHCkt5N4MuLFeoOQui-5KFQPATML7QahFLBvFHJbGjgc3ty4njKpA/exec";
+
+  // Optional: only needed if the guide text / PDF still come from a backend.
+  const backendMeta = document.querySelector('meta[name="guide-backend"]');
+  const backend = backendMeta ? backendMeta.content.replace(/\/+$/, "") : "";
   const form = document.querySelector("#signup");
   const email = document.querySelector("#email");
   const status = document.querySelector("#status");
@@ -14,6 +20,13 @@
   const submits = form.querySelectorAll('button, input[type="submit"]');
   let saving = false;
   let downloading = false;
+
+  const guide = form.dataset.guide
+    || location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "").split("/").pop()
+    || "guide";
+  const unlockKey = "mho-unlocked:" + guide;
+  const isUnlocked = () => { try { return localStorage.getItem(unlockKey) === "1"; } catch { return false; } };
+  const rememberUnlock = () => { try { localStorage.setItem(unlockKey, "1"); } catch {} };
 
   reader.hidden = true;
   status.setAttribute("aria-live", "polite");
@@ -28,30 +41,57 @@
     });
   }
 
-  async function loadReader() {
-    const response = await request("/reader");
-    if (!response.ok) return false;
-    const data = await response.json();
-    if (!Array.isArray(data.paragraphs) || data.paragraphs.length === 0) return false;
-
-    const fragment = document.createDocumentFragment();
-    for (const item of data.paragraphs) {
-      const section = document.createElement("section");
-      if (item.heading) {
-        const heading = document.createElement("h2");
-        heading.textContent = item.heading;
-        section.append(heading);
-      }
-      const body = document.createElement("p");
-      body.textContent = item.body;
-      body.style.whiteSpace = "pre-line";
-      section.append(body);
-      fragment.append(section);
-    }
-    sections.replaceChildren(fragment);
+  function showReader() {
     reader.hidden = false;
     form.hidden = true;
-    return true;
+  }
+
+  async function loadReader() {
+    if (backend) {
+      try {
+        const response = await request("/reader");
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data.paragraphs) && data.paragraphs.length > 0) {
+            const fragment = document.createDocumentFragment();
+            for (const item of data.paragraphs) {
+              const section = document.createElement("section");
+              if (item.heading) {
+                const heading = document.createElement("h2");
+                heading.textContent = item.heading;
+                section.append(heading);
+              }
+              const body = document.createElement("p");
+              body.textContent = item.body;
+              body.style.whiteSpace = "pre-line";
+              section.append(body);
+              fragment.append(section);
+            }
+            sections.replaceChildren(fragment);
+            showReader();
+            return true;
+          }
+        }
+      } catch {}
+    }
+    // Guide text that is already inside the page
+    if (sections.children.length > 0 || sections.textContent.trim()) {
+      showReader();
+      return true;
+    }
+    return false;
+  }
+
+  async function saveToSheet(address) {
+    // text/plain keeps this a "simple" request, so the browser skips the CORS preflight Apps Script can't answer.
+    const response = await fetch(SHEET_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ email: address, guide, page: location.href }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(44000),
+    });
+    return response.json();
   }
 
   function setSaving(value) {
@@ -70,22 +110,23 @@
       return;
     }
 
+    if (SHEET_URL.includes("PASTE_YOUR")) {
+      status.textContent = "Email saving isn’t set up yet.";
+      return;
+    }
+
     setSaving(true);
     status.textContent = "Saving…";
     try {
-      const response = await request("/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.value }),
-      });
-      const result = response.ok ? await response.json() : null;
+      const result = await saveToSheet(email.value);
       if (result?.saved !== true) {
-        status.textContent = response.status === 400
+        status.textContent = result?.error === "invalid_email"
           ? "That email address wasn’t accepted."
           : "We couldn’t save your signup. Please try again.";
         return;
       }
       email.value = "";
+      rememberUnlock();
       status.textContent = (await loadReader())
         ? ""
         : "Your signup was saved, but the guide didn’t load. Please reload the page.";
@@ -96,7 +137,7 @@
     }
   });
 
-  pdfControl.addEventListener("click", async (event) => {
+  if (pdfControl && backend) pdfControl.addEventListener("click", async (event) => {
     event.preventDefault();
     if (downloading) return;
     downloading = true;
@@ -131,6 +172,6 @@
     }
   });
 
-  // Restores the guide after a reload while the session cookie is still valid.
-  loadReader().catch(() => {});
+  // Restores the guide after a reload for visitors who already signed up on this browser.
+  if (isUnlocked() || backend) loadReader().catch(() => {});
 })();
